@@ -37,8 +37,8 @@ External AUC (best model) when a model trained on the row cohort is tested on th
 │   └── CHECKSUMS.md5    checksums of the exact file versions used
 ├── results/             all numerical results reported in the paper (JSON / CSV)
 │   └── preds/           saved external-validation predictions
-├── figs/                Figures 2–8 (PDF and PNG)
-├── tables/              main-text results tables, generated from results/
+├── figs/                all data figures of the paper and supplement (PDF, most also PNG)
+├── tables/              main-text and supplementary results tables, generated from results/
 ├── run_all.sh           reruns the full analysis
 ├── requirements.txt     exact package versions
 ├── CITATION.cff         citation metadata
@@ -63,29 +63,38 @@ md5sum -c data/CHECKSUMS.md5
 and run
 
 ```bash
-bash run_all.sh     # about 3 hours on 2 CPU cores
+bash run_all.sh     # several hours on 2 CPU cores
 ```
 
-Outputs go to `results/` and `figs/`. The results in the paper are already in `results/`, so you can inspect them without rerunning anything.
+Outputs go to `results/`, `figs/` and `tables/`. The results in the paper are already there, so you can inspect them without rerunning anything.
 
 ## From paper to code
 
+Numbering follows the manuscript; "Table S" and "Figure S" refer to Additional file 1. Figures 1, 2 and 4 are schematic diagrams drawn in LaTeX and contain no results.
+
 | Paper item | Script | Output |
 |---|---|---|
-| Table 1 (literature audit) | — (manual, verified) | `results/literature_audit.json` |
-| Table 3, Section 3.1 (data audit) | `src/data_audit.py` | `results/data_audit.json` |
-| Tables 4–6, Figure 3 (internal, external, sensitivity) | `src/exp_main.py` | `results/main_results.json` |
-| Table 6 and Table S13 (class weights, differential sums, flagged values) | `src/exp_sensitivity2.py` | `results/sensitivity2_results.json` |
-| Table 7, Table S14 (third cohort, Dhaka 2023) | `src/exp_third_cohort.py` | `results/third_cohort_results.json` |
-| Tables 4–7 as LaTeX | `src/make_main_tables.py` | `tables/*.tex` |
+| Table 1 (literature audit) | (manual, verified) | `results/literature_audit.json` |
+| Table 4, Figure 3 (data-quality audit) | `src/data_audit.py` | `results/data_audit.json`, `figs/fig_audit.pdf` |
+| Table S17 (value ranges, single-feature separability) | `src/exp_audit2.py` | `results/audit2_results.json` |
+| Tables 5 and 6, Figures 5 and 6 (internal and external validation) | `src/exp_main.py`, `src/figures.py` | `results/main_results.json`, `figs/fig2_distributions.pdf`, `figs/fig3_internal_vs_external.pdf` |
+| Figure 7 (ROC curves) | `src/exp_roc.py` | `figs/fig4_roc.pdf`, `results/roc_internal_oof_auc.json` |
+| Figure 8, Tables S4, S13 and S20 (sensitivity analyses) | `src/exp_main.py`, `src/exp_sensitivity2.py`, `src/figures_extra.py` | `results/sensitivity2_results.json`, `figs/fig_sensitivity.pdf` |
+| Table 7, Figure 9, Tables S14 and S18 (third cohort, Dhaka 2023) | `src/exp_third_cohort.py`, `src/figures_extra.py` | `results/third_cohort_results.json`, `figs/fig_transfer.pdf` |
+| Figure 10, Tables S15 and S16 (dataset shift) | `src/exp_shift.py`, `src/figures_extra.py` | `results/shift_results.json`, `figs/fig_shift.pdf` |
+| Table S19 (cohort × feature interactions, likelihood-ratio tests) | `src/exp_interaction.py` | `results/interaction_results.json`, `tables/tab_interaction.tex` |
+| Figure 11, Figure S1 (calibration, decision curves) | `src/figures.py` | `figs/fig5_calibration.pdf`, `figs/figS1_decision_curves.pdf` |
+| Figure 12, Table S5 (local updating) | `src/exp_update.py`, `src/figures.py` | `results/local_update_*.csv`, `figs/fig6_local_updating.pdf` |
+| Table 8, Figure 13, Table S6 (leakage) | `src/exp_leakage.py`, `src/figures.py` | `results/leakage_results.json`, `figs/fig7_leakage.pdf` |
+| Figure 14 (published versus reproduced accuracy) | `src/figures_extra.py` | `figs/fig_published.pdf` |
+| Figure S2 (SHAP values) | `src/figures.py` | `figs/figS2_shap.pdf`, `results/shap_importance.json` |
+| Figure S3 (t-SNE map of the three cohorts) | `src/exp_tsne.py` | `figs/figS3_tsne.pdf` |
 | Table S3 (bootstrap CIs) | `src/exp_bootstrap.py` | `results/external_bootstrap_ci.json` |
+| Table S7 (duplicates removed; ungrouped CV for comparison) | `src/exp_dedup.py` | `results/dedup_results.json`, `results/internal_ungrouped_cv.json` |
 | Table S8 (two-sample bootstrap) | `src/exp_twosample.py` | `results/external_twosample_bootstrap.json` |
 | Table S9 (subgroups by sex and age) | `src/exp_subgroup.py` | `results/subgroup_results.json` |
-| Table S7 (duplicates removed; ungrouped CV for comparison) | `src/exp_dedup.py` | `results/dedup_results.json`, `results/internal_ungrouped_cv.json` |
-| Figure 7, Table S5 (local updating) | `src/exp_update.py` | `results/local_update_*.csv` |
-| Table 8, Figure 8, Table S6 (leakage) | `src/exp_leakage.py` | `results/leakage_results.json` |
-| Figures 2–8, SHAP values | `src/figures.py` | `figs/`, `results/shap_importance.json` |
-| Supplementary Tables S1–S14 | `src/make_supplement.py` | `supplement.tex` |
+| Tables 5–7 as LaTeX | `src/make_main_tables.py` | `tables/*.tex` |
+| Supplementary Tables S1–S20 | `src/make_supplement.py` | `supplement.tex` |
 
 Every script can also be run on its own; the usage line is at the top of each file.
 

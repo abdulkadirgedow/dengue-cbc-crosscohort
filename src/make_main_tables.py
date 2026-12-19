@@ -27,12 +27,12 @@ for c in ['Jamalpur', 'Dhaka']:
     for i, m in enumerate(MODELS):
         r = M['internal'][c][m]
         lead = rf'\multirow{{4}}{{*}}{{{c}}}' if i == 0 else ''
-        cells = ' & '.join(f'{r[k][0]:.3f} $\\pm$ {r[k][1]:.3f}' for k in ['auc', 'bal_acc', 'sens', 'spec'])
+        cells = ' & '.join(f'{r[k][0]:.3f} $\\pm$ {r[k][1]:.3f}' for k in ['auc', 'bal_acc', 'sens', 'spec', 'mcc'])
         rows.append(f'{lead} & {m} & {cells} \\\\')
     rows.append(r'\midrule')
-write('tab_internal.tex', r"""\begin{tabular}{@{}llcccc@{}}
+write('tab_internal.tex', r"""\begin{tabular}{@{}llccccc@{}}
 \toprule
-Cohort & Model & AUC & Balanced acc. & Sensitivity & Specificity \\
+Cohort & Model & AUC & Balanced acc. & Sensitivity & Specificity & MCC \\
 \midrule
 """ + '\n'.join(rows[:-1]) + r"""
 \bottomrule
@@ -42,14 +42,14 @@ Cohort & Model & AUC & Balanced acc. & Sensitivity & Specificity \\
 # ---------------- Table: external validation (all eight features)
 rows = []
 for d in ['Jamalpur->Dhaka', 'Dhaka->Jamalpur']:
-    rows.append(rf'\multicolumn{{10}}{{@{{}}l}}{{\textit{{{ARROW(d)}}}}}\\')
+    rows.append(rf'\multicolumn{{11}}{{@{{}}l}}{{\textit{{{ARROW(d)}}}}}\\')
     for m in MODELS:
         r = M['external'][f'all8|{d}'][m]
-        rows.append(f"{m} & {ci(r)} & {f3(r['bal_acc'])} & {f3(r['sens'])} & {f3(r['spec'])} & {f3(r['ppv'])} & "
+        rows.append(f"{m} & {ci(r)} & {f3(r['bal_acc'])} & {f2(r['mcc']).replace('-', '$-$')} & {f3(r['sens'])} & {f3(r['spec'])} & {f3(r['ppv'])} & "
                     f"{f3(r['npv'])} & {f3(r['brier'])} & {f2(r['cal_slope'])} & {f2(r['cal_intercept'])} \\\\")
-write('tab_external.tex', r"""\begin{tabular}{@{}lccccccccc@{}}
+write('tab_external.tex', r"""\begin{tabular}{@{}lcccccccccc@{}}
 \toprule
-Model & AUC (95\% CI) & Bal.\ acc. & Sens. & Spec. & PPV & NPV & Brier & Slope & CITL \\
+Model & AUC (95\% CI) & Bal.\ acc. & MCC & Sens. & Spec. & PPV & NPV & Brier & Slope & CITL \\
 \midrule
 """ + '\n'.join(rows) + r"""
 \bottomrule
@@ -83,10 +83,12 @@ Analysis & LR & RF & GBM & Stacked \\
 
 # ---------------- Table: third cohort (seven shared features)
 E = T3['external']['shared7']; I = T3['internal']['shared7']
+AU2 = json.load(open(f'{res}/audit2_results.json')) if os.path.exists(f'{res}/audit2_results.json') else {}
 rows = [r'\multicolumn{5}{@{}l}{\textit{Internal validation (seven shared features; mean over 15 folds)}}\\']
 NM = {'Jamalpur': 'Jamalpur 2024', 'Dhaka': 'Dhaka 2025', 'Riya': 'Dhaka 2023'}
 for c in ['Jamalpur', 'Dhaka', 'Riya']:
-    rows.append(f'{NM[c]} & ' + ' & '.join(f3(I[c][m][0]) for m in ['LR', 'RF', 'GBM']) + r' & -- \\')
+    st_ = AU2.get('stacked_internal_shared7', {}).get(c)
+    rows.append(f'{NM[c]} & ' + ' & '.join(f3(I[c][m][0]) for m in ['LR', 'RF', 'GBM']) + (f' & {f3(st_[0])} \\\\' if st_ else r' & -- \\'))
 rows.append(r'\midrule')
 rows.append(r'\multicolumn{5}{@{}l}{\textit{External validation (AUC, 95\% CI)}}\\')
 for d in ['Dhaka->Riya', 'Riya->Dhaka', 'Jamalpur->Riya', 'Riya->Jamalpur']:

@@ -23,6 +23,7 @@ from imblearn.pipeline import Pipeline as ImbPipeline
 
 warnings.filterwarnings('ignore')
 SEED = 42
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 jam, dha, out = sys.argv[1:4]
 os.makedirs(out, exist_ok=True)
 t0 = time.time()
@@ -104,9 +105,17 @@ class ROS:
         return Xo, yo
 
 
+from common import load_jamalpur
+
+
+def jamalpur8(path):
+    X, y, _ = load_jamalpur(path)        # the eight features shared with Dhaka (sensitivity analysis)
+    return X[['Age', 'Male', 'PLT', 'WBC', 'HCT', 'RBC', 'Lymph', 'Neut']].astype(float), y
+
+
 R = {}
-for cohort, path in [('Jamalpur', jam), ('Dhaka', dha)]:
-    X, y = full_features(path, cohort)
+for cohort, path in [('Jamalpur', jam), ('Dhaka', dha), ('Jamalpur_8features', jam)]:
+    X, y = jamalpur8(path) if cohort == 'Jamalpur_8features' else full_features(path, cohort)
     R[cohort] = {'n_features': X.shape[1]}
     for mname in ['RF', 'ET']:
         pipe_plain = lambda: Pipeline([('imp', SimpleImputer(strategy='median')), ('m', clf(mname))])

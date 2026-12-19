@@ -114,8 +114,10 @@ def threshold_metrics(y, p, thr):
     spec = tn / (tn + fp) if tn + fp else np.nan
     ppv = tp / (tp + fp) if tp + fp else np.nan
     npv = tn / (tn + fn) if tn + fn else np.nan
+    den = np.sqrt(float(tp + fp) * float(tp + fn) * float(tn + fp) * float(tn + fn))
+    mcc = (float(tp) * tn - float(fp) * fn) / den if den > 0 else 0.0     # Matthews correlation coefficient
     return dict(sens=float(sens), spec=float(spec), bal_acc=float((sens + spec) / 2),
-                acc=float((tp + tn) / len(y)), ppv=float(ppv), npv=float(npv))
+                acc=float((tp + tn) / len(y)), ppv=float(ppv), npv=float(npv), mcc=float(mcc))
 
 
 def calibration(y, p):
