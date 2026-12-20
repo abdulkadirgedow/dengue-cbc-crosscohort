@@ -27,7 +27,7 @@ T.append(r"""\documentclass[10pt]{article}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\theequation}{S\arabic{equation}}
-\title{Additional file 1\\[4pt]\large Supplementary methods, tables and figures for: Reported accuracy does not travel: external validation and data-integrity audit of blood-count dengue classifiers}
+\title{Additional file 1\\[4pt]\large Supplementary methods, tables and figures for: Reported accuracy does not travel: external validation and data integrity audit of machine learning models for dengue prediction using complete blood counts}
 \author{Abdulkadir Salad Gedow, Md.\ Muksit Ul Islam, Ahmed Hassan Mohamed}
 \date{}
 \begin{document}

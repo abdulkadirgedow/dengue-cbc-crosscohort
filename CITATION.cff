@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Code for: Reported accuracy does not travel: external validation and data-integrity audit of blood-count dengue classifiers"
+title: "Code for: Reported accuracy does not travel: external validation and data integrity audit of machine learning models for dengue prediction using complete blood counts"
 type: software
 version: 1.2.0
 date-released: 2026-12-19

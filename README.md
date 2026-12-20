@@ -6,7 +6,7 @@
 
 Code, results and figures for the paper:
 
-> A. S. Gedow, M. M. U. Islam and A. H. Mohamed, "Reported accuracy does not travel: external validation and data-integrity audit of blood-count dengue classifiers," manuscript, 2026. (Update with the journal reference once published.)
+> A. S. Gedow, M. M. U. Islam and A. H. Mohamed, "Reported accuracy does not travel: external validation and data integrity audit of machine learning models for dengue prediction using complete blood counts," manuscript, 2026. (Update with the journal reference once published.)
 
 The study trains classifiers of the recorded dengue test result on routine complete blood count (CBC) data from one Bangladeshi cohort and tests them on others: Jamalpur 2024 and Dhaka 2025 in both directions, plus a smaller third cohort (Dhaka 2023). It also audits four public datasets and measures how much common data-leakage mistakes inflate reported accuracy.
 
