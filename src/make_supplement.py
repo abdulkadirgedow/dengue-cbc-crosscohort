@@ -27,7 +27,7 @@ T.append(r"""\documentclass[10pt]{article}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\theequation}{S\arabic{equation}}
-\title{Additional file 1\\[4pt]\large Supplementary methods, tables and figures for: Do Blood-Count-Based Dengue Classifiers Generalize Across Clinical Cohorts? A Leakage-Free External Validation and Data-Integrity Audit of Public Bangladeshi Datasets}
+\title{Additional file 1\\[4pt]\large Supplementary methods, tables and figures for: Blood-count-based dengue classifiers across Bangladeshi cohorts: external validation and data-integrity audit}
 \author{Abdulkadir Salad Gedow, Md.\ Muksit Ul Islam, Ahmed Hassan Mohamed}
 \date{}
 \begin{document}

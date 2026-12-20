@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Code for: Do Blood-Count-Based Dengue Classifiers Generalize Across Clinical Cohorts? A Leakage-Free External Validation and Data-Integrity Audit of Public Bangladeshi Datasets"
+title: "Code for: Blood-count-based dengue classifiers across Bangladeshi cohorts: external validation and data-integrity audit"
 type: software
 version: 1.2.0
 date-released: 2026-12-19
