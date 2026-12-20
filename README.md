@@ -2,11 +2,11 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](requirements.txt)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23851004.svg)](https://doi.org/10.5281/zenodo.23851004)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25443181.svg)](https://doi.org/10.5281/zenodo.25443181)
 
 Code, results and figures for the paper:
 
-> A. S. Gedow, M. M. U. Islam and A. H. Mohamed, "Blood-count-based dengue classifiers across Bangladeshi cohorts: external validation and data-integrity audit," manuscript, 2026. (Update with the journal reference once published.)
+> A. S. Gedow, M. M. U. Islam and A. H. Mohamed, "Reported accuracy does not travel: external validation and data-integrity audit of blood-count dengue classifiers," manuscript, 2026. (Update with the journal reference once published.)
 
 The study trains classifiers of the recorded dengue test result on routine complete blood count (CBC) data from one Bangladeshi cohort and tests them on others: Jamalpur 2024 and Dhaka 2025 in both directions, plus a smaller third cohort (Dhaka 2023). It also audits four public datasets and measures how much common data-leakage mistakes inflate reported accuracy.
 
@@ -108,7 +108,7 @@ Every script can also be run on its own; the usage line is at the top of each fi
 
 ## Citation
 
-If you use this code, please cite the paper and the archived code: doi:[10.5281/zenodo.23851004](https://doi.org/10.5281/zenodo.23851004). The "Cite this repository" button on GitHub (from [`CITATION.cff`](CITATION.cff)) gives the full reference.
+If you use this code, please cite the paper and the archived code: doi:[10.5281/zenodo.25443181](https://doi.org/10.5281/zenodo.25443181). The "Cite this repository" button on GitHub (from [`CITATION.cff`](CITATION.cff)) gives the full reference.
 
 ## Licence
 

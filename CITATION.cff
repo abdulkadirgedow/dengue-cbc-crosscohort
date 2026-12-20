@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Code for: Blood-count-based dengue classifiers across Bangladeshi cohorts: external validation and data-integrity audit"
+title: "Code for: Reported accuracy does not travel: external validation and data-integrity audit of blood-count dengue classifiers"
 type: software
 version: 1.2.0
 date-released: 2026-12-19
 license: MIT
-doi: 10.5281/zenodo.23851004
+doi: 10.5281/zenodo.25443181
 repository-code: "https://github.com/abdulkadirgedow/dengue-cbc-crosscohort"
 keywords:
   - dengue
